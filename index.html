@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ella</title>
+
+<style>
+
+/* ---------- BASE ---------- */
+
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+body.locked{
+overflow:hidden;
+}
+
+/* ---------- ESTRELLAS ---------- */
+
+.sparkle{
+position:fixed;
+background:white;
+border-radius:50%;
+opacity:0.9;
+animation:twinkle infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* ---------- TITULO ---------- */
+
+header{
+padding:20px;
+font-size:35px;
+font-weight:bold;
+display:inline-block;
+margin-top:20px;
+background:rgba(255,255,255,0.85);
+color:black;
+border-radius:25px;
+border:3px solid white;
+box-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+/* ---------- CONTENIDO ---------- */
+
+main{
+padding:15px;
+max-width:800px;
+margin:auto;
+}
+
+.description{
+font-size:16px;
+margin-bottom:25px;
+padding:0 10px;
+}
+
+/* ---------- CARRUSEL ---------- */
+
+.carousel{
+position:relative;
+width:90%;
+max-width:400px;
+height:60vh;
+max-height:500px;
+margin:auto;
+overflow:hidden;
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+padding:10px;
+}
+
+.track{
+display:flex;
+transition:transform 0.6s ease;
+height:100%;
+}
+
+.slide{
+min-width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100%;
+}
+
+.slide img{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+border-radius:12px;
+box-shadow:0 0 25px rgba(255,255,255,0.25);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+
+/* ---------- FLECHAS ---------- */
+
+.arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+font-size:30px;
+cursor:pointer;
+color:white;
+background:rgba(0,0,0,0.4);
+padding:8px;
+border-radius:50%;
+z-index:10;
+}
+
+.left{left:5px;}
+.right{right:5px;}
+
+/* ---------- BOTÓN ---------- */
+
+footer{
+margin-top:40px;
+}
+
+button{
+width:80%;
+max-width:300px;
+height:60px;
+font-size:18px;
+font-weight:bold;
+background:linear-gradient(45deg,#ff4da6,#ff66cc,#ff99dd);
+border:3px solid white;
+border-radius:15px;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* ---------- SOBRE (MODAL PRO) ---------- */
+
+#envelopeContainer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.95);
+backdrop-filter:blur(8px);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+visibility:hidden;
+opacity:0;
+transition:0.4s;
+
+z-index:9999;
+}
+
+#envelopeContainer.active{
+visibility:visible;
+opacity:1;
+}
+
+/* SOBRE */
+
+.envelope{
+width:90%;
+max-width:420px;
+height:250px;
+background:#e0e0e0;
+position:relative;
+cursor:pointer;
+border-radius:10px;
+box-shadow:0 0 40px rgba(255,255,255,0.2);
+}
+
+/* TAPA */
+
+.flap{
+position:absolute;
+border-left:50% solid transparent;
+border-right:50% solid transparent;
+border-bottom:130px solid #d5d5d5;
+top:-130px;
+left:0;
+width:0;
+height:0;
+transition:1s;
+}
+
+/* CARTA */
+
+.letter{
+position:absolute;
+width:90%;
+height:200px;
+background:white;
+top:20px;
+left:5%;
+padding:15px;
+opacity:0;
+transition:1s;
+color:black;
+overflow:auto;
+border-radius:6px;
+font-size:14px;
+}
+
+/* ESTADO ABIERTO */
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+opacity:1;
+transform:translateY(-120px);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+𝓛.𝓐.𝓔.𝓥 🌷
+</header>
+
+<main>
+
+<div class="description">
+Quiero que veas lo que yo veo, quiero que por un segundo te veas de la forma en que yo lo hago. Quiero que realmene observes
+mi forma de mirarte, de pensarte, de olerte, de tocarte, de besarte pero por sobre todo quiero que observes lo feliz que 
+estoy en cada foto por estar contigo.</p>
+  
+</div>
+
+<div class="carousel">
+
+<div class="arrow left" onclick="prev()">❮</div>
+
+<div class="track" id="track">
+
+<div class="slide"><img src="img1.jpg"></div>
+<div class="slide"><img src="img2.jpg"></div>
+<div class="slide"><img src="img3.jpg"></div>
+<div class="slide"><img src="img4.jpg"></div>
+<div class="slide"><img src="img5.jpg"></div>
+
+</div>
+
+<div class="arrow right" onclick="next()">❯</div>
+
+</div>
+
+</main>
+
+<footer>
+<button onclick="openEnvelope()">Abrir Carta 💌</button>
+</footer>
+
+<!-- MODAL -->
+
+<div id="envelopeContainer" onclick="closeEnvelope(event)">
+<div class="envelope" id="envelope">
+<div class="flap"></div>
+
+<div class="letter">
+<p>Entiendo bien tus inseguridades, tus miedos y pensamientos respecto a que ahora las niñas me notan y me hablan, realmente 
+lo entiendo ya que yo me sentia asi cada dia desde que supe lo de joshua y los otros que te tiran la onda y la verdad se que no hay mucho que pueda decir
+para que calme esa inseguridad que ahora tienes y ese pensamiento que te dice que me voy a vengar de ti, asi que te lo dire 
+con una cancion que ya conoces. Escucha "misa" de NSQK y podras esuchar una fraccion de lo que siento por ti.</p>
+
+  <p>Amor yo te pertenezco, soy tuyo en todo el sentido de la palabra ayer, hoy y mañana. Nunca dejare de ser tuyo no importa 
+  quien digas tu que llegue a mi vida, esa persona no sera tu y yo nunca vere a ninguna otra niña como te veo a ti, al fin y al
+  cabo es como dijo Ivan Cornejo "Me acelero como un perro al verte llegar" al igual que como dijo Mac "Baby, you were everything
+  I ever waned" al igual que la cancion de SOULMATE y para mi tu eres The Divine Feminine.</p>
+
+  <p></p>
+
+  
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* ---------- CARRUSEL ---------- */
+
+let index = 0;
+const track = document.getElementById("track");
+const slides = document.querySelectorAll(".slide");
+
+function update(){
+track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function next(){
+index = (index + 1) % slides.length;
+update();
+}
+
+function prev(){
+index = (index - 1 + slides.length) % slides.length;
+update();
+}
+
+setInterval(next, 5000);
+
+/* ---------- ESTRELLAS ---------- */
+
+function createSparkle(){
+const s=document.createElement("div");
+s.classList.add("sparkle");
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+let size=Math.random()*4+1;
+s.style.width=size+"px";
+s.style.height=size+"px";
+s.style.animationDuration=(Math.random()*3+1)+"s";
+document.body.appendChild(s);
+setTimeout(()=>{s.remove()},6000);
+}
+setInterval(createSparkle,70);
+
+/* ---------- SOBRE ---------- */
+
+function openEnvelope(){
+const container = document.getElementById("envelopeContainer");
+
+container.classList.add("active");
+document.body.classList.add("locked");
+
+setTimeout(()=>{
+document.getElementById("envelope").classList.add("open");
+},300);
+}
+
+function closeEnvelope(event){
+const envelope = document.getElementById("envelope");
+const container = document.getElementById("envelopeContainer");
+
+if(!envelope.contains(event.target)){
+container.classList.remove("active");
+document.body.classList.remove("locked");
+envelope.classList.remove("open");
+}
+}
+
+</script>
+
+</body>
+</html>
